@@ -161,6 +161,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
     <div class="actions">
       <a class="btn primary" href="downloads/Tellus-0.1.4-macos-universal.dmg" download>Academic download · macOS</a>
       <a class="btn primary" href="downloads/Tellus-0.1.4-windows-x64.zip" download>Academic download · Windows</a>
+      <a class="btn primary" href="downloads/Tellus-0.1.4-linux-x64.tar.gz" download>Academic download · Linux</a>
+      <a class="btn" href="downloads/Tellus2D_user_manual.pdf">Full manual · PDF, 62 pages</a>
       <a class="btn" href="#mcp">Jump to MCP set-up</a>
     </div>
   </div>
@@ -183,16 +185,20 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
   </nav>
 
   <article>
+    <section id="pdf">
+      <p>This page is the short guide. The <a href="downloads/Tellus2D_user_manual.pdf">full user manual as a PDF</a> (62 pages) also covers the licence key and the assistant's API key step by step, structures and their parameters, water and mesh, two worked case studies and the cases the program is calibrated on. It was written with a later development version, so its chapters on dynamic analysis, the updated mesh and the cloud GPU do not apply to 0.1.4. For an AI assistant, give it the briefing file <a href="https://github.com/Sompote/tellus2D/blob/main/agent_info.md">agent_info.md</a>.</p>
+    </section>
     <section id="install">
       <p class="label">1</p>
       <h2>Install</h2>
-      <p>Tellus 2D is one desktop program of about 40 MB that runs entirely on your computer. It needs macOS 11 or later (Intel or Apple Silicon) or 64-bit Windows 10 or 11, and 4 GB of memory is enough for ordinary models.</p>
+      <p>Tellus 2D is one desktop program of about 40 MB that runs entirely on your computer. It needs macOS 11 or later (Intel or Apple Silicon), 64-bit Windows 10 or 11, or 64-bit Linux with glibc 2.31 or later (Ubuntu 20.04, Debian 11, Fedora 32 and later), and 4 GB of memory is enough for ordinary models. On every system the download is the free academic edition until a licence key is entered.</p>
       <div class="tablebox"><table>
         <tr><th>System</th><th>File</th><th>How to install</th></tr>
         <tr><td>macOS</td><td><a href="downloads/Tellus-0.1.4-macos-universal.dmg" download style="white-space:nowrap">macOS .dmg, 42 MB</a></td><td>Open the DMG and drag <strong>Tellus</strong> into <strong>Applications</strong>. The first time, right-click Tellus in Applications, choose <strong>Open</strong> and confirm, because the app is not signed by a registered developer.</td></tr>
         <tr><td>Windows</td><td><a href="downloads/Tellus-0.1.4-windows-x64.zip" download style="white-space:nowrap">Windows .zip, 40 MB</a></td><td>Unzip the folder anywhere, for example <code>C:\Tools\Tellus</code>, and run <code>Tellus.exe</code>. Keep <code>tigrim.exe</code> beside it, because the chat assistant uses it. If SmartScreen appears, choose <strong>More info</strong> and then <strong>Run anyway</strong>.</td></tr>
+        <tr><td>Linux</td><td><a href="downloads/Tellus-0.1.4-linux-x64.tar.gz" download style="white-space:nowrap">Linux .tar.gz, 21 MB</a></td><td>Unpack it with <code>tar xzf Tellus-0.1.4-linux-x64.tar.gz</code> and run <code>./tellus</code> in the folder. Keep <code>tigrim</code> beside it. On a minimal system install the desktop libraries first, on Ubuntu or Debian with <code>sudo apt install libgl1 libegl1 libxkbcommon-x11-0 libxcursor1 libxi6 libxrandr2 ca-certificates</code>. The Linux build is new in 0.1.4 and was tested on Ubuntu 22.04.</td></tr>
       </table></div>
-      <p>Note where the program lives, because an AI assistant needs its full path later: <code>/Applications/Tellus.app/Contents/MacOS/tellus</code> on macOS, or the full path of <code>Tellus.exe</code> on Windows.</p>
+      <p>Note where the program lives, because an AI assistant needs its full path later: <code>/Applications/Tellus.app/Contents/MacOS/tellus</code> on macOS, the full path of <code>Tellus.exe</code> on Windows, or the full path of <code>tellus</code> in the unpacked folder on Linux.</p>
     </section>
 
     <section id="start">
