@@ -357,6 +357,7 @@ footer strong{color:var(--ink-2);font-weight:600}
           <dt>Analyses</dt><dd>Staged construction, coupled consolidation, PVDs and vacuum, φ–c reduction, measured pore pressure profiles</dd>
           <dt>Agent</dt><dd>30 MCP tools via <span class="mono">tellus3d --mcp</span>, or over HTTP from a GPU server</dd>
           <dt>Runs on</dt><dd>Desktop app on this computer; <span class="mono">tellus3d-server</span> with cuDSS on an NVIDIA GPU</dd>
+          <dt>Editions</dt><dd>Tellus3D 0.2.0 with a licence key, and <a href="academic.html#tellus3d" style="color:var(--sand)">Tellus3D Academic 0.2.0a</a> for teaching, with a free academic key</dd>
         </dl>
         <div class="strata"></div>
       </article>
@@ -506,13 +507,13 @@ claude mcp add -s user tellus -- /path/to/tellus --mcp</pre><button class="copy"
         <p style="font-size:14px">Installation, modelling, the chat assistant and connecting Claude Code or Codex are in the <a href="manual.html" style="color:var(--sand)">Tellus 2D manual</a>, and the full <a href="downloads/Tellus2D_user_manual.pdf" style="color:var(--sand)">user manual as a PDF</a> (62 pages) adds structures, water and mesh, case studies and calibration.</p>
       </div>
       <div class="card">
-        <h3>Tellus3D</h3>
-        <p>Build from source with Cargo; the app, the solver, the headless server and the TigrimOS agent build from one workspace. One script rents a cloud GPU, starts the compute server and points the app at it.</p>
-        <div class="code"><pre id="c2">cargo build --release
-target/release/tellus3d --mcp            <span class="c"># MCP on stdin/stdout</span>
-cloud/vast_gpu.sh up                     <span class="c"># rent a GPU, start the server</span>
-cloud/vast_gpu.sh down                   <span class="c"># destroy the box</span></pre><button class="copy" data-for="c2" type="button">Copy</button></div>
-        <p style="font-size:14px">The source is available on request from <span class="mono" style="user-select:all">tellusfem@gmail.com</span>. The formulation and benchmarks are in the <a href="https://zenodo.org/records/23551608" target="_blank" rel="noopener" style="color:var(--sand)">Tellus3D paper on Zenodo</a>.</p>
+        <h3>Tellus3D Academic</h3>
+        <p>Version 0.2.0a for macOS (universal, macOS 11 or later) and 64-bit Windows is the teaching edition of Tellus3D. It calculates models of up to 20,000 elements with the initial phase and four more, the Linear elastic, Mohr-Coulomb, Hardening Soil and Soft Soil models and up to five plates and five piles, on this computer. Unlike Tellus 2D it needs a licence key, which we issue free to universities, so ask for an academic key with the form below and activate it at the first start, which needs the internet once.</p>
+        <div class="actions" style="margin-top:0"><a class="btn primary" href="https://github.com/Sompote/Tellus3D_license/releases/download/v0.2.0a/Tellus3D-0.2.0a-macos-universal.dmg">Tellus3D Academic · macOS</a><a class="btn" href="https://github.com/Sompote/Tellus3D_license/releases/download/v0.2.0a/Tellus3D-0.2.0a-windows-x64.zip">Tellus3D Academic · Windows</a><a class="btn" href="#contact">Ask for an academic key</a></div>
+        <div class="req"><span>20,000 elements</span><span>4 phases</span><span>MC + HS + Soft Soil</span><span>key needed</span></div>
+        <div class="code"><pre id="c2"><span class="c"># register the headless MCP server with Claude Code</span>
+claude mcp add -s user tellus3d -- /path/to/tellus3d --mcp</pre><button class="copy" data-for="c2" type="button">Copy</button></div>
+        <p style="font-size:14px">Every limit is on the <a href="academic.html#tellus3d" style="color:var(--sand)">academic edition page</a>. Dynamic analysis, TBM tunnels, drain fields, HS small, Soft Soil Creep, cloud GPUs and larger models need the full Tellus3D 0.2.0, which comes with a <a href="https://github.com/Sompote/Tellus3D_license/releases/tag/v0.2.0" target="_blank" rel="noopener" style="color:var(--sand)">licence key</a>. The formulation and benchmarks are in the <a href="https://zenodo.org/records/23551608" target="_blank" rel="noopener" style="color:var(--sand)">Tellus3D paper on Zenodo</a>.</p>
       </div>
     </div>
   </div>
@@ -585,6 +586,7 @@ cloud/vast_gpu.sh down                   <span class="c"># destroy the box</span
           <option>Academic research key (free)</option>
           <option>Trial key</option>
           <option>Commercial licence</option>
+          <option>Tellus3D Academic key (free)</option>
           <option>Tellus3D or source code</option>
           <option>Question or bug report</option>
         </select></label>

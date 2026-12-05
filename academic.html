@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tellus Academic Edition</title>
-<meta name="description" content="The free academic edition of Tellus 2D: who may use it, every limit and how it is checked, the watermark, how to fit a teaching model within the limits, and how to get a licence key.">
+<meta name="description" content="The free academic edition of Tellus 2D and Tellus3D Academic 0.2.0a: who may use them, every limit and how it is checked, the watermark, how to fit a teaching model within the limits, and how to get a licence key.">
 <link rel="icon" href="assets/tellus-favicon.png">
 <link rel="apple-touch-icon" href="assets/tellus-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -159,7 +159,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
   <div class="wrap">
     <p class="label">Free academic edition · Tellus 2D 0.1.4</p>
     <h1 style="margin-top:16px">The free academic edition and its limits</h1>
-    <p class="lede">Tellus 2D runs as the free academic edition when no licence key is entered, so students and teachers can use it without a key, a registration or an internet connection. It is the full program with a few limits on model size, soil models and structures, which are large enough for course exercises and small enough to keep it out of design work. This page lists every limit, explains what happens when a model goes beyond one, and shows how to fit a teaching model inside them.</p>
+    <p class="lede">Tellus 2D runs as the free academic edition when no licence key is entered, so students and teachers can use it without a key, a registration or an internet connection. It is the full program with a few limits on model size, soil models and structures, which are large enough for course exercises and small enough to keep it out of design work. This page lists every limit, explains what happens when a model goes beyond one, and shows how to fit a teaching model inside them, and <a href="#tellus3d" style="color:var(--sand)">section 8</a> covers Tellus3D Academic 0.2.0a, the teaching edition of the three-dimensional program.</p>
     <div class="actions">
       <a class="btn primary" href="downloads/Tellus-0.1.4-macos-universal.dmg" download>Academic download · macOS</a>
       <a class="btn primary" href="downloads/Tellus-0.1.4-windows-x64.zip" download>Academic download · Windows</a>
@@ -180,6 +180,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
       <li><a href="#watermark">Watermark on reports and plots</a></li>
       <li><a href="#fit">Fitting a model in the limits</a></li>
       <li><a href="#keys">Licence keys</a></li>
+      <li><a href="#tellus3d">Tellus3D Academic 0.2.0a</a></li>
       <li><a href="#legal">Conditions and disclaimer</a></li>
     </ol>
   </nav>
@@ -264,10 +265,35 @@ write to tellusfem@gmail.com.</pre></div>
       <p>To ask for one, use the <a href="index.html#contact">contact form</a> or write to <a href="mailto:tellusfem@gmail.com">tellusfem@gmail.com</a>. For a research key, write from your university address and name your supervisor or course, and for a trial or commercial key, name your company and the projects you have in mind. Enter the key by clicking <strong>Free academic edition</strong> in the top bar, and activation then needs the internet once.</p>
     </section>
 
-    <section id="legal">
+    <section id="tellus3d">
       <p class="label">8</p>
+      <h2>Tellus3D Academic 0.2.0a</h2>
+      <p>Tellus3D Academic is the teaching edition of the three-dimensional program, released as version 0.2.0a for macOS (universal, macOS 11 or later) and 64-bit Windows. It is Tellus3D 0.2.0 with limits that suit course exercises and student research, and it differs from the Tellus 2D edition above in one way, because it needs a licence key. We issue academic keys free to universities, so ask for one with the <a href="index.html#contact">contact form</a> from your university address and name your course or supervisor, then enter the key at the first start, which needs the internet once.</p>
+      <div class="actions" style="margin-bottom:22px">
+        <a class="btn primary" href="https://github.com/Sompote/Tellus3D_license/releases/download/v0.2.0a/Tellus3D-0.2.0a-macos-universal.dmg">Tellus3D Academic · macOS</a>
+        <a class="btn primary" href="https://github.com/Sompote/Tellus3D_license/releases/download/v0.2.0a/Tellus3D-0.2.0a-windows-x64.zip">Tellus3D Academic · Windows</a>
+        <a class="btn" href="index.html#contact">Ask for an academic key</a>
+      </div>
+      <div class="tablebox"><table class="lim">
+        <tr><th>Item</th><th>Tellus3D Academic 0.2.0a</th><th>Tellus3D 0.2.0</th></tr>
+        <tr><td>Mesh</td><td>up to 20,000 elements</td><td>no limit</td></tr>
+        <tr><td>Calculation phases</td><td>the initial phase and 4 more</td><td>no limit</td></tr>
+        <tr><td>Soil models</td><td>Linear elastic, Mohr-Coulomb, Hardening Soil, Soft Soil</td><td>also HS small and Soft Soil Creep</td></tr>
+        <tr><td>Analyses</td><td>Plastic, Consolidation and Safety (strength reduction)</td><td>also dynamic analysis</td></tr>
+        <tr><td>Plates</td><td>up to 5</td><td>no limit</td></tr>
+        <tr><td>Embedded piles</td><td>up to 5</td><td>no limit</td></tr>
+        <tr><td>TBM tunnels and vertical drain fields</td><td>not available</td><td>available</td></tr>
+        <tr><td>Where it calculates</td><td>this computer, with the built-in solver, MKL PARDISO or a local NVIDIA GPU</td><td>also a compute server or a rented cloud GPU</td></tr>
+        <tr><td>Reports and Output views</td><td>academic watermark</td><td>no watermark</td></tr>
+      </table></div>
+      <p>The limits are checked before every calculation, in the same way for the Calculate button, the chat assistant and an AI assistant connected through MCP, and the mesh limit applies to the element count of the generated mesh, so a model of about 21,000 tetrahedra is refused with a message that names the limit and the element size to change. The Footing and Borehole profile templates mesh to about 10,800 and 8,200 elements at their default element size, so they calculate with room to spare, and the advice on fitting a model in section 6 applies to Tellus3D in the same way. A project saved in Tellus3D Academic opens and calculates in full in Tellus3D 0.2.0, and the same conditions and disclaimer apply to both academic editions.</p>
+      <div class="note"><p>Tellus3D Academic installs as <strong>Tellus3D</strong>, so on a computer that already has the full Tellus3D it replaces that program. Keep the two on separate computers or accounts.</p></div>
+    </section>
+
+    <section id="legal">
+      <p class="label">9</p>
       <h2>Conditions and disclaimer</h2>
-      <p>Downloading, installing or using the free academic edition means that you accept the <a href="index.html#conditions">academic conditions</a> and the <a href="index.html#disclaimer">disclaimer and limitation of liability</a>. In short, the program is research software provided as is, its results must not be used to design or assess any real structure, and you are responsible for checking every result, including the models an AI assistant builds. The conditions are governed by the laws of Thailand, and users in other countries also follow their own local laws.</p>
+      <p>Downloading, installing or using the free academic edition of Tellus 2D or Tellus3D Academic means that you accept the <a href="index.html#conditions">academic conditions</a> and the <a href="index.html#disclaimer">disclaimer and limitation of liability</a>. In short, the program is research software provided as is, its results must not be used to design or assess any real structure, and you are responsible for checking every result, including the models an AI assistant builds. The conditions are governed by the laws of Thailand, and users in other countries also follow their own local laws.</p>
     </section>
   </article>
 </div>
