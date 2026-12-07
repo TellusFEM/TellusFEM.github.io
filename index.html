@@ -244,6 +244,12 @@ footer strong{color:var(--ink-2);font-weight:600}
 .offer-mail a:hover{text-decoration:underline}
 @media (max-width:760px){ .offer{grid-template-columns:1fr} }
 .dlnote{margin-top:14px;color:var(--ink-2);font-size:14px}
+.dlrows{flex-direction:column;gap:12px}
+.dlrows + .dlnote{max-width:720px}
+.dlrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.dlrow .prog{min-width:250px;font:500 15px/1.3 var(--body);color:var(--ink-2)}
+.dlrow .prog b{color:var(--ink);font-weight:700}
+@media (max-width:640px){.dlrow .prog{min-width:100%}}
 .gpupill{display:inline-flex;align-items:center;gap:10px;margin-bottom:22px;padding:7px 14px 7px 7px;border-radius:999px;border:1px solid color-mix(in srgb,var(--cyan) 45%,var(--line));background:color-mix(in srgb,var(--cyan) 10%,var(--surface));color:var(--ink);text-decoration:none;font-size:14px;line-height:1.3}
 .gpupill b{font:800 15px/1 var(--display);font-stretch:112%;background:var(--cyan);color:#0b1418;padding:6px 10px;border-radius:999px;white-space:nowrap}
 .gpupill span{color:var(--ink-2)}
@@ -309,14 +315,22 @@ footer strong{color:var(--ink-2);font-weight:600}
     <p class="label">Geotechnical finite element analysis for AI agents</p>
     <h1 style="margin-top:18px">Ground models an agent builds and an <em>engineer checks</em></h1>
     <p class="lede">Tellus 2D and Tellus3D are plane-strain and three-dimensional FE programs for soil, written in Rust. An AI agent drives them through Model Context Protocol tools: it builds the soil profile, structures and construction stages, calculates, reads results and writes the report. The engineer opens the same project in the desktop app and checks every step.</p>
-    <div class="actions">
-      <a class="btn primary" href="downloads/Tellus-0.1.4-macos-universal.dmg" download>Academic download · macOS</a>
-      <a class="btn primary" href="downloads/Tellus-0.1.4-windows-x64.zip" download>Academic download · Windows</a>
-      <a class="btn primary" href="downloads/Tellus-0.1.4-linux-x64.tar.gz" download>Academic download · Linux</a>
-      <a class="btn" href="manual.html">User manual</a>
-      <a class="btn" href="#contact">Ask for a licence key</a>
+    <div class="actions dlrows">
+      <div class="dlrow">
+        <span class="prog"><b>Tellus 2D</b> 0.1.4 · plane strain</span>
+        <a class="btn primary" href="downloads/Tellus-0.1.4-macos-universal.dmg" download>macOS</a>
+        <a class="btn primary" href="downloads/Tellus-0.1.4-windows-x64.zip" download>Windows</a>
+        <a class="btn primary" href="downloads/Tellus-0.1.4-linux-x64.tar.gz" download>Linux</a>
+        <a class="btn" href="manual.html">Tellus 2D manual</a>
+      </div>
+      <div class="dlrow">
+        <span class="prog"><b>Tellus3D</b> Academic 0.2.1a · 3D</span>
+        <a class="btn primary" href="https://github.com/Sompote/Tellus3D_license/releases/download/v0.2.1a/Tellus3D-0.2.1a-macos-universal.dmg">macOS</a>
+        <a class="btn primary" href="https://github.com/Sompote/Tellus3D_license/releases/download/v0.2.1a/Tellus3D-0.2.1a-windows-x64.zip">Windows</a>
+        <a class="btn" href="downloads/Tellus3D_user_manual.pdf">Tellus3D manual (PDF)</a>
+      </div>
     </div>
-    <p class="dlnote">Tellus 2D 0.1.4, free academic edition: no key, no registration, for teaching and learning. By downloading you accept the <a href="#conditions">academic conditions and disclaimer</a>.</p>
+    <p class="dlnote">Both academic editions are free and need no key and no registration. The full <a href="https://github.com/Sompote/Tellus3D_license/releases/tag/v0.2.0" target="_blank" rel="noopener">Tellus3D 0.2.0</a> comes with a licence key. The academic editions are for teaching and learning, and by downloading you accept the <a href="#conditions">academic conditions and disclaimer</a>.</p>
     <div class="legend"><span class="ramp"></span><span>|u| under a strip footing on sand over clay, 15-node triangles</span></div>
   </div>
 </div>
@@ -358,7 +372,7 @@ footer strong{color:var(--ink-2);font-weight:600}
           <dt>Agent</dt><dd>47 MCP tools via <span class="mono">tellus3d --mcp</span>, or over HTTP from a GPU server</dd>
           <dt>Runs on</dt><dd>Desktop app on this computer; <span class="mono">tellus3d-server</span> with cuDSS on an NVIDIA GPU</dd>
           <dt>Manual</dt><dd><a href="downloads/Tellus3D_user_manual.pdf" style="color:var(--sand)">User manual and tutorial</a> (PDF, 47 pages) and the agent guide <a href="downloads/Tellus3D_MCP.md" style="color:var(--sand)">MCP.md</a></dd>
-          <dt>Editions</dt><dd>Tellus3D 0.2.0 with a licence key, and <a href="academic.html#tellus3d" style="color:var(--sand)">Tellus3D Academic 0.2.0a</a> for teaching, with a free academic key</dd>
+          <dt>Editions</dt><dd>Tellus3D 0.2.0 with a licence key, and <a href="academic.html#tellus3d" style="color:var(--sand)">Tellus3D Academic 0.2.1a</a> for teaching, free and without a key</dd>
         </dl>
         <div class="strata"></div>
       </article>
@@ -509,9 +523,9 @@ claude mcp add -s user tellus -- /path/to/tellus --mcp</pre><button class="copy"
       </div>
       <div class="card">
         <h3>Tellus3D Academic</h3>
-        <p>Version 0.2.0a for macOS (universal, macOS 11 or later) and 64-bit Windows is the teaching edition of Tellus3D. It calculates models of up to 20,000 elements with the initial phase and four more, the Linear elastic, Mohr-Coulomb, Hardening Soil and Soft Soil models and up to five plates and five piles, on this computer. Unlike Tellus 2D it needs a licence key, which we issue free to universities, so ask for an academic key with the form below and activate it at the first start, which needs the internet once.</p>
-        <div class="actions" style="margin-top:0"><a class="btn primary" href="https://github.com/Sompote/Tellus3D_license/releases/download/v0.2.0a/Tellus3D-0.2.0a-macos-universal.dmg">Tellus3D Academic · macOS</a><a class="btn" href="https://github.com/Sompote/Tellus3D_license/releases/download/v0.2.0a/Tellus3D-0.2.0a-windows-x64.zip">Tellus3D Academic · Windows</a><a class="btn" href="#contact">Ask for an academic key</a></div>
-        <div class="req"><span>20,000 elements</span><span>4 phases</span><span>MC + HS + Soft Soil</span><span>key needed</span></div>
+        <p>Version 0.2.1a for macOS (universal, macOS 11 or later) and 64-bit Windows is the free teaching edition of Tellus3D. It calculates models of up to 20,000 elements with the initial phase and four more, the Linear elastic, Mohr-Coulomb, Hardening Soil and Soft Soil models and up to five plates and five piles, on this computer. Like Tellus 2D it needs no key, no registration and no activation, and its MCP server works without a key too, so an AI assistant can drive it from the first start.</p>
+        <div class="actions" style="margin-top:0"><a class="btn primary" href="https://github.com/Sompote/Tellus3D_license/releases/download/v0.2.1a/Tellus3D-0.2.1a-macos-universal.dmg">Tellus3D Academic · macOS</a><a class="btn" href="https://github.com/Sompote/Tellus3D_license/releases/download/v0.2.1a/Tellus3D-0.2.1a-windows-x64.zip">Tellus3D Academic · Windows</a></div>
+        <div class="req"><span>20,000 elements</span><span>4 phases</span><span>MC + HS + Soft Soil</span><span>no key needed</span></div>
         <div class="code"><pre id="c2"><span class="c"># register the headless MCP server with Claude Code</span>
 claude mcp add -s user tellus3d -- /path/to/tellus3d --mcp</pre><button class="copy" data-for="c2" type="button">Copy</button></div>
         <p style="font-size:14px">The <a href="downloads/Tellus3D_user_manual.pdf" style="color:var(--sand)">Tellus3D user manual as a PDF</a> (47 pages) walks through a square footing step by step with the app's own screenshots, and its <a href="https://github.com/Sompote/Tellus3D_license/raw/main/docs/examples/footing_tutorial.tellus3d" target="_blank" rel="noopener" style="color:var(--sand)">tutorial project</a> fits within the academic limits. It also covers drawn clusters, an earth dam, the chat assistant and connecting Claude through MCP with a recorded Claude Code session, and <a href="downloads/Tellus3D_MCP.md" style="color:var(--sand)">MCP.md</a> is the guide to give the AI assistant itself.</p>
@@ -588,7 +602,6 @@ claude mcp add -s user tellus3d -- /path/to/tellus3d --mcp</pre><button class="c
           <option>Academic research key (free)</option>
           <option>Trial key</option>
           <option>Commercial licence</option>
-          <option>Tellus3D Academic key (free)</option>
           <option>Tellus3D or source code</option>
           <option>Question or bug report</option>
         </select></label>
